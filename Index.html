@@ -1,1 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portofolio Pribadi Husain - Siswa X.PPLG2 | Web Developer, Designer, & Student">
+    <meta name="keywords" content="Husain, Portofolio, PPLG, Web Developer, Indonesia, Merah Putih">
+    <meta name="author" content="Husain">
+    <title>Husain | Personal Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Cursor Glow -->
+    <div id="cursor-glow"></div>
+
+    <!-- Canvas Confetti & Particles -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="logo-loader">HUSAIN</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="loading-progress"></div>
+            </div>
+            <p id="loading-text">Memuat Keajaiban... 100%</p>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img class="lightbox-content" id="lightbox-img" alt="Enlarged view">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="nav-logo">HUSAIN<span>.</span></a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">Tentang Saya</a>
+                <a href="#gallery" class="nav-link">Galeri</a>
+                <a href="#achievements" class="nav-link">Prestasi</a>
+                <a href="#timeline" class="nav-link">Timeline</a>
+                <a href="#contact" class="nav-link">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Music Player Control -->
+                <button id="music-toggle" class="nav-btn" aria-label="Toggle Music" title="Putar Musik">
+                    <span id="music-icon">🎵</span>
+                </button>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="nav-btn" aria-label="Toggle Theme" title="Ubah Tema">
+                    <span id="theme-icon">🌙</span>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="menu-toggle" class="nav-btn hamburger" aria-label="Toggle Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <canvas id="hero-particles"></canvas>
+        <div class="container hero-container">
+            <div class="hero-text scroll-reveal" data-origin="left">
+                <div class="hero-badge">Merah Putih Pride 🇮🇩</div>
+                <h1>Halo, Saya Husain dari <span class="highlight">X.PPLG2</span></h1>
+                <h2><span id="typing-text"></span><span class="cursor">&nbsp;</span></h2>
+                <p>Selamat datang di website pribadi saya. Tempat saya berbagi karya, catatan perjalanan, prestasi, dan semangat belajar di bidang pengembangan perangkat lunak.</p>
+                
+                <!-- Live Widget (Clock & Date) -->
+                <div class="live-widget glassmorphism">
+                    <div id="digital-clock">20:00 WITA</div>
+                    <div id="live-date">Senin, 1 Januari 2026</div>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#gallery" class="btn btn-primary ripple">Lihat Galeri</a>
+                    <a href="#contact" class="btn btn-secondary ripple">Hubungi Saya</a>
+                    <a href="images/profile.jpg" download class="btn btn-outline ripple">Download CV</a>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper scroll-reveal" data-origin="right">
+                <div class="hero-image-card">
+                    <div class="glow-effect"></div>
+                    <img src="images/profile.jpg" alt="Foto Husain" class="hero-img floating" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Saya Section -->
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="section-title text-center scroll-reveal">
+                <h2>Tentang <span>Saya</span></h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="about-grid">
+                <!-- Left: Photo -->
+                <div class="about-image-col scroll-reveal" data-origin="left">
+                    <div class="about-img-box glassmorphism">
+                        <img src="images/profile.jpg" alt="Tentang Husain" loading="lazy">
+                    </div>
+                </div>
+
+                <!-- Right: Bio & Skills -->
+                <div class="about-content-col scroll-reveal" data-origin="right">
+                    <div class="bio-card glassmorphism">
+                        <h3>Biodata Diri</h3>
+                        <div class="bio-details">
+                            <div class="bio-item"><strong>Nama:</strong> <span>ACHMAD HUSAIN</span></div>
+                            <div class="bio-item"><strong>Tempat Lahir:</strong> <span>Makassar</span></div>
+                            <div class="bio-item"><strong>Tanggal Lahir:</strong> <span>17 mei 2010</span></div>
+                            <div class="bio-item"><strong>Pendidikan:</strong> <span>SMK (X.PPLG2)</span></div>
+                            <div class="bio-item"><strong>Hobi:</strong> <span>Coding, Desain, & Traveling</span></div>
+                            <div class="bio-item"><strong>Cita-cita:</strong> <span>electrical engineers</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Progress Bars -->
+                    <div class="skills-card glassmorphism">
+                        <h3>Keahlian & Potensi</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Leadership</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress" data-value="85"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Public Speaking</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress" data-value="80"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Desain UI/UX</span>
+                                <span>50%</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress" data-value="90"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Coding (Web Dev)</span>
+                                <span>50%</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress" data-value="88"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Video Editing</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar"><div class="progress" data-value="82"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Foto Section -->
+    <section id="gallery" class="gallery-section section-padding">
+        <div class="container">
+            <div class="section-title text-center scroll-reveal">
+                <h2>Galeri <span>Foto</span></h2>
+                <p>Kumpulan momen, dokumentasi kegiatan, dan ekspresi visual.</p>
+                <div class="title-line"></div>
+            </div>
+
+            <!-- Masonry Grid -->
+            <div class="masonry-grid">
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/foto1.jpg" alt="Dokumentasi 1" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Momen Kegiatan</h4>
+                        <p>Aktivitas Belajar & Kolaborasi</p>
+                        <button class="btn-view" onclick="openLightbox('images/foto1.jpg', 'Momen Kegiatan')">View</button>
+                    </div>
+                </div>
+
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/foto2.jpg" alt="Dokumentasi 2" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Project Presentation</h4>
+                        <p>Mempresentasikan Karya Web</p>
+                        <button class="btn-view" onclick="openLightbox('images/foto2.jpg', 'Project Presentation')">View</button>
+                    </div>
+                </div>
+
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/foto3.jpg" alt="Dokumentasi 3" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Organisasi & Tim</h4>
+                        <p>Diskusi & Kepemimpinan</p>
+                        <button class="btn-view" onclick="openLightbox('images/foto3.jpg', 'Organisasi & Tim')">View</button>
+                    </div>
+                </div>
+
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/foto4.jpg" alt="Dokumentasi 4" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Workshop Coding</h4>
+                        <p>Eksplorasi Teknologi Baru</p>
+                        <button class="btn-view" onclick="openLightbox('images/foto4.jpg', 'Workshop Coding')">View</button>
+                    </div>
+                </div>
+
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/foto5.jpg" alt="Dokumentasi 5" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Santai & Refleksi</h4>
+                        <p>Mengembangkan Ide-Ide Kreatif</p>
+                        <button class="btn-view" onclick="openLightbox('images/foto5.jpg', 'Santai & Refleksi')">View</button>
+                    </div>
+                </div>
+
+                <div class="masonry-item scroll-reveal">
+                    <img src="images/profile.jpg" alt="Dokumentasi Profile" loading="lazy">
+                    <div class="gallery-overlay">
+                        <h4>Potret Profil</h4>
+                        <p>Husain - X.PPLG2</p>
+                        <button class="btn-view" onclick="openLightbox('images/profile.jpg', 'Potret Profil')">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestasi Section -->
+    <section id="achievements" class="achievements-section section-padding">
+        <div class="container">
+            <div class="section-title text-center scroll-reveal">
+                <h2>Prestasi & <span>Pengalaman</span></h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card glassmorphism scroll-reveal">
+                    <div class="card-icon">🏆</div>
+                    <h3>Juara Lomba Web Design</h3>
+                    <p class="card-tag">Kejuaraan Tingkat Sekolah / Daerah</p>
+                    <p>Meraih peringkat teratas dalam kompetisi pembuatan antarmuka web modern & responsif.</p>
+                </div>
+
+                <div class="card glassmorphism scroll-reveal">
+                    <div class="card-icon">📜</div>
+                    <h3>Sertifikasi Frontend</h3>
+                    <p class="card-tag">Sertifikat Kelulusan Bootcamp</p>
+                    <p>Menyelesaikan program intensif HTML5, CSS3, JavaScript murni, dan prinsip modern UI/UX.</p>
+                </div>
+
+                <div class="card glassmorphism scroll-reveal">
+                    <div class="card-icon">👥</div>
+                    <h3>Pengurus Organisasi</h3>
+                    <p class="card-tag">Bidang Komunikasi & IT</p>
+                    <p>Aktif mengelola media digital serta mengoordinasikan tim dalam berbagai acara sekolah.</p>
+                </div>
+
+                <div class="card glassmorphism scroll-reveal">
+                    <div class="card-icon">🎯</div>
+                    <h3>Ketua Kepanitiaan</h3>
+                    <p class="card-tag">Event Teknologi & Kreatif</p>
+                    <p>Memimpin perencanaan hingga eksekusi acara seminar teknologi dengan ratusan peserta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline-section section-padding">
+        <div class="container">
+            <div class="section-title text-center scroll-reveal">
+                <h2>Timeline <span>Perjalanan</span></h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item scroll-reveal" data-origin="left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content glassmorphism">
+                        <h3>Masuk SMA/SMK (X.PPLG2)</h3>
+                        <p>Memulai langkah di jurusan Pengembangan Perangkat Lunak dan GIM (PPLG) untuk mengasah skill teknologi.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal" data-origin="right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content glassmorphism">
+                        <h3>Aktif Organisasi & Komunitas</h3>
+                        <p>Bergabung dalam divisi IT dan media untuk melatih soft-skill, kepemimpinan, dan kerja sama tim.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal" data-origin="left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content glassmorphism">
+                        <h3>Mengikuti Berbagai Lomba</h3>
+                        <p>Menjajal potensi dalam kompetisi desain web, ide bisnis, dan pemrograman untuk memperluas wawasan.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item scroll-reveal" data-origin="right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2026</div>
+                    <div class="timeline-content glassmorphism">
+                        <h3>Mendalami Web Development</h3>
+                        <p>Fokus membangun proyek web nyata yang cepat, elegan, dan fungsional berbasis JavaScript murni.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="container scroll-reveal">
+            <div class="quote-box glassmorphism">
+                <div class="quote-mark">“</div>
+                <p class="quote-text">Berkarya dengan Semangat Merah Putih: Pantang Menyerah untuk Menciptakan Inovasi Terbaik Bagi Masa Depan.</p>
+                <div class="quote-author">- Husain -</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak Section -->
+    <section id="contact" class="contact-section section-padding">
+        <div class="container">
+            <div class="section-title text-center scroll-reveal">
+                <h2>Hubungi <span>Saya</span></h2>
+                <p>Mari terhubung untuk kolaborasi, diskusi proyek, atau sekadar menyapa.</p>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Social Media Cards -->
+                <div class="contact-cards scroll-reveal" data-origin="left">
+                    <a href="https://wa.me/" target="_blank" class="social-card glassmorphism">
+                        <div class="social-icon">💬</div>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+082228841150</p>
+                        </div>
+                    </a>
+
+                    <a href="https://instagram.com/" target="_blank" class="social-card glassmorphism">
+                        <div class="social-icon">📸</div>
+                        <div>
+                            <h4>Instagram</h4>
+                            <p>@archive_ach18</p>
+                        </div>
+                    </a>
+
+                    <a href="https://tiktok.com/" target="_blank" class="social-card glassmorphism">
+                        <div class="social-icon">🎵</div>
+                        <div>
+                            <h4>TikTok</h4>
+                            <p>@ach_husain</p>
+                        </div>
+                    </a>
+
+                    <a href="mailto:husain@example.com" class="social-card glassmorphism">
+                        <div class="social-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>achhusain1717@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Interactive Form -->
+                <div class="contact-form-wrapper glassmorphism scroll-reveal" data-origin="right">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="achhusain1717@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary ripple w-100">Kirim Pesan</button>
+                        <div id="form-alert" class="form-alert"></div>
+                    </form>
+
+                    <!-- Share & Stats Container -->
+                    <div class="extra-tools">
+                        <button id="share-btn" class="btn btn-secondary ripple">🔗 Bagikan Website</button>
+                        <div class="visitor-stat">
+                            👁️ Pengunjung: <span id="visitor-count">7,284</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 Husain. Seluruh Hak Cipta Dilindungi.</p>
+            <p class="sub-footer">HASIL KARYA HUSAIN (JUJU)</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" title="Kembali ke atas">↑</button>
+
+    <!-- Audio Element Background (Placeholder synth-wave ambient) -->
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+              </html>
